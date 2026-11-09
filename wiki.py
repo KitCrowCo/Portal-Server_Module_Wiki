@@ -190,7 +190,7 @@ def init_module(env: dict):
         BI.SettingField("link_mode", "Wiki-link navigation", "select", "same_tab", options=[("same_tab","Navigate the current tab"),("new_tab","Open each page in its own tab")]),
         BI.SettingField("loose_breaks", "Treat every Enter as a paragraph break", "checkbox", False, hint="Off (default): a single Enter is a soft line break, a blank line starts a new paragraph. On: every line gets full paragraph spacing."),
     ], json_path=str(DATA_DIR / "settings.json"))])
-    IM = ENV["InterfaceManager"](nesting_level=1, db_path="wiki_im.db")
+    IM = ENV["InterfaceManager"](nesting_level=1, db_path=f"""{ENV["data_dir"]}/im_registry.db""")
     TM = BI.TabManager(namespace="wiki", tab_bar_id="wiki-tab-bar", content_id="wiki-workspace", render_content_fn=_render_active_tab, intent_prefix="wiki", IM=IM, scope="user", empty={"tabs": {"home": {"id": "home", "path": "home.md", "label": "Home", "icon": "&#x1F3E0;", "order": 0}}, "active": "home"}, nesting_level=1, show_back=True)
     FM = BI.FileManager(WIKI_ROOT)
     IM.scripts["wiki_nav_link"] = [_intent_wiki_link]
